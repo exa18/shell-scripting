@@ -271,6 +271,8 @@ Simple prompt with no git and path checks.
 #### Gfx
 
 - `jpgre` :: resize all .jpg from current folder to 50% and outputs to **resized** folder
+- `gfx2jpg`
+- `psd2jpg`
 - `pdfnopass`
 
 #### Editor
