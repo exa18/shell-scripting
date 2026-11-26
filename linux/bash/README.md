@@ -223,9 +223,12 @@ Copy to your HOME under Termux on your Android device.
 
 ### Aliases
 
+Simple prompt with no git and path checks.
+
 #### Variables
 
 - `SH_MSX`
+- `SH_JPGRE`
 - `SH_IM`
 - `TIME_STYLE`
 - `USER` :: sets env which is missing
@@ -252,14 +255,20 @@ Copy to your HOME under Termux on your Android device.
 
 #### Tools
 
-- `e`
 - `sc`
+- `e`
+- `tm`
 - `kc`
+- `version`
 - `list` :: convert text comma separated to EOL which could be pasted and remade as checklist
   > use default list name "_list" or provided arg
   > outputs to console
 
-#### Msx & Gfx
+#### Msx
+
+- `m` `ms` `ml` :: tizonia only
+
+#### Gfx
 
 - `jpgre` :: resize all .jpg from current folder to 50% and outputs to **resized** folder
 - `pdfnopass`
