@@ -11,14 +11,14 @@ echo -e "\nPerforming UPDATE..."
 echo "... Update repos"
 ${s}apt update
 echo -e "\n... Check if upgrade"
-u=$(apt upgrade -s 2>/dev/null |grep remov|grep -oP "\d+"|xargs|awk '"'"'{t=$1+$2}END{print t}'"'"')
+u=$(apt upgrade -s 2>/dev/null |grep -iP "remov[ei]"|grep -oP "\d+"|xargs|awk '{t=$1+$2}END{print t}')
 
 if [[ $u -gt 0 ]];then
 	#
 	# Perform snapshot
 	#
 	if [[ -n $(command -v timeshift) ]];then
-		if [[ $(${s}timeshift --list|grep "Status"|grep -c "OK") ]];then
+		if (( $(${s}timeshift --list|grep "Status"|grep -c "OK") > 0));then
 			echo -e "\n... Timeshift run"
 			d=$(date '+%Y-%m-%d')
 			x=0
@@ -38,9 +38,7 @@ if [[ $u -gt 0 ]];then
 	${s}apt autoremove -y
 
 	echo -e "\n... Purge residual configs"
-	set -u
 	dpkg -l | grep '^rc' | awk '{print $2}' | xargs -r ${s}dpkg --purge
-	set +u
 else
 	echo -e "\n... Uptodate"
 fi

@@ -39,7 +39,7 @@ Execute **_install** to copy completions at **/usr/share/bash-completion/complet
 - `ll` :: same as above but as expanded
 - `la` :: list all (with hidden)
 - `l.` :: list only hidden (begins with dot)
-- `rm` :: added --preserve-root switch or if installed safe-rm
+- `rm` :: added -I switch (while --preserve-root is default) or if installed safe-rm
   > install :: safe-rm
   >> also need create symlink: ```sudo ln -s /usr/bin/safe-rm /usr/local/bin/rm``` after ```which -a rm``` this link should be listed as first
 - `ip` :: just add colors
@@ -76,7 +76,7 @@ Execute **_install** to copy completions at **/usr/share/bash-completion/complet
 
 ##### VIDEO
 - `ffavi` :: convert any video to H.264/mkv crf/20 and audio mp3/48000Mhz/128k
-- `ffmp3` :: extract mp3 with 192k (default) from mp4 bitrate from video // args: /videofile or empty/ /bitrate/
+- `ffmp3` :: extract mp3 with 192k (default) from mp4 bitrate from video // args: /bitrate/ /videofile or empty/. Bitrate arg should be number also optional end with "k", second args if one or more change on this else on every mp4 in folder
   > install :: ffmpeg
 
 #### MSX
@@ -99,7 +99,7 @@ Execute **_install** to copy completions at **/usr/share/bash-completion/complet
 - `nmap` :: with prepend sudo
   > install :: nmap
 - `e` :: empty will shows all executables scripts invoked SheBang (#!), or execute
-- `tm` :: change access and modification datetime with arg YYYYMMDDhhmm. Changes with only provided part of arg.
+- `tm` :: change access and modification datetime with arg YYYYMMDDhhmm. Changes with only provided part of date. If one or more arguments change on this else on every file in folder
 - `kc` :: sync Keepass file local-remote with autochange detection (separate project)
   > install :: keepassrc rclone
 - `psk` :: shows collected wifi passwords

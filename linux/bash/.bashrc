@@ -1,4 +1,4 @@
-### v. 20260207
+### v. 20261126
 #
 # If not running interactively, don't do anything
 case $- in
@@ -29,10 +29,6 @@ if [ -x /usr/bin/dircolors ]; then
 		alias egrep='egrep --color=auto'
 fi
 
-if [ -f ~/.bash_aliases ]; then
-		. ~/.bash_aliases
-fi
-
 # enable programmable completion features (you don't need to enable
 # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
 # sources /etc/bash.bashrc).
@@ -44,10 +40,14 @@ if ! shopt -oq posix; then
 	fi
 fi
 #
+if [ -f ~/.bash_aliases ]; then
+		. ~/.bash_aliases
+fi
+#
 #   ----------- MODS
 #
 # enable terminal linewrap
-setterm -linewrap on
+[[ "$TERM" == "linux" ]] && setterm -linewrap on
 # in case session broken
 if [[ -z "${XDG_RUNTIME_DIR}" ]]; then
 	export XDG_RUNTIME_DIR=/tmp/${UID}-runtime-dir
@@ -93,39 +93,39 @@ user=" $user "	# ' USER '
 #user="${HOSTNAME/.*}.$user"	#hostname=s23.local -> 's23.USER'
 user="$nc$info$user$nc"
 
-parse_forhome(){ [[ "${a:0:${#HOME}}" == "${HOME}" ]] && a="${a/${HOME}/\~}"; r="${a##*/}"; }
-parse_prompt(){
-	psgit=
+_parse_forhome(){ [[ "${a:0:${#HOME}}" == "${HOME}" ]] && a="${a/${HOME}/\~}"; r="${a##*/}"; }
+_parse_prompt(){
+	local psgit="" d g a r psprompt
 	[[ ! $UID -eq 0 ]] && [[ -n $(command -v git) ]] && psgit="$(git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/\1/')"
 	d="$(pwd -P)"
 	if [[ -n "$psgit" ]]; then
 		g="$(git rev-parse --show-toplevel)"
-		a="${g}"; parse_forhome
+		a="${g}"; _parse_forhome
 		psprompt="$prompt$psgit $nc$path${a%%${r}}$pathcheck$r$nc$path${d#${g}}"
 	else
-		a="${d}"; parse_forhome
+		a="${d}"; _parse_forhome
 		psprompt="$path${a%%${r}}$nc$pathcheck$r"
 	fi
-	printf "$nc$psprompt$nc"
+	printf "%s" "$nc$psprompt$nc"
 }
-set_prompt(){
+_set_prompt(){
 	case "$PROMPT_STYLE" in
 	twoline)
 		# TWOLINE
 		#┌── user╱host ──┤~│
 		#└─┤
-		PS1="$nc$prompt┌──$user$prompt──┤$(parse_prompt)$prompt│\n$prompt└─┤$nc"
+		PS1="$nc$prompt┌──$user$prompt──┤$(_parse_prompt)$prompt│\n$prompt└─┤$nc"
 		;;
 	oneline)
 		# ONELINE
 		# user╱host ─┤~│ 
-		PS1="$nc$user$prompt─┤$(parse_prompt)$prompt│$nc"
+		PS1="$nc$user$prompt─┤$(_parse_prompt)$prompt│$nc"
 		;;
 	simple|*)
 		# SIMPLE Oneline
 		# user╱host ~ >>
-		PS1="$nc$user $path$(parse_prompt) $path>$pathcheck>$nc"
+		PS1="$nc$user $path$(_parse_prompt) $path>$pathcheck>$nc"
 		;;
 	esac
 }
-PROMPT_COMMAND="set_prompt; $PROMPT_COMMAND"
+PROMPT_COMMAND="_set_prompt; $PROMPT_COMMAND"

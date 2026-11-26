@@ -10,21 +10,20 @@
 #
 #
 
-	p=($(getDateArray "${1}"))
-	readarray -t list <<< "$(ls -1)"
+p=($(getDateArray "${1}"))
+shift
+[[ $# -gt 0 ]] && li=("$@") || li=(*)
 
-if [ ${#list[@]} -gt 0 ]; then
-	for f in "${list[@]}"; do
-		pf=($(getDateArray "$(date '+%Y%m%d%H%M' -r ${f})"))
-		d=
-		x=0
-		for v in "${pf[@]}"; do
-			[ ${#p[$x]} -gt 0 ] && a=${p[$x]} || a=${v}
-			d=${d}${a}
-			x=$((x+1))
-		done
-		touch -a -m -t $d $f
-		#echo "${f} -> ${d}"
+for f in "${li[@]}"; do 
+	[[ -f "$f" ]] || continue;
+	pf=($(getDateArray "$(date '+%Y%m%d%H%M' -r "${f}")"))
+	d=
+	x=0
+	for v in "${pf[@]}"; do
+		[ ${#p[$x]} -gt 0 ] && a=${p[$x]} || a=${v}
+		d=${d}${a}
+		x=$((x+1))
 	done
-fi
-
+	touch -a -m -t "$d" "$f"
+	#echo "${f} -> ${d}"
+done
