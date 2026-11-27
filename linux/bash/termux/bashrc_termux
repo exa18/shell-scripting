@@ -59,7 +59,7 @@ alias S='pkg show'
 alias s='pkg list-all'
 alias r='pkg uninstall -y'
 alias u='pkg update -y'
-alias U='pkg update -y && pkg upgrade -y && pkg autoremove -y && pkg autoclean -y'
+alias U='pkg update -y && pkg upgrade -y && apt autoremove -y && pkg autoclean -y'
 #
 #	tools
 #

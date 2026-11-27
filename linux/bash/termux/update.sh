@@ -6,7 +6,7 @@ pkg update -y
 echo "... Upgrade"
 pkg upgrade -y
 echo "... Autoremove"
-pkg autoremove -y
+apt autoremove -y
 echo "... Autoclean"
 pkg autoclean -y
 echo
